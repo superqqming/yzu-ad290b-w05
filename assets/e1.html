@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第二款燈具 · E-1 讀圖</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ec;color:#143d43;margin:0;font:clamp(16px,1.55vw,25px)/1.52 system-ui,sans-serif}main{width:min(95%,1340px);margin:2.2vh auto}h1{font-size:clamp(27px,3.5vw,55px);line-height:1.2;margin:1.6vh 0}header,footer,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{font-weight:700}button,a{border:1px solid #8ca8a2;background:white;color:#103e42;cursor:pointer;padding:8px 16px;border-radius:9px;text-decoration:none;font:inherit}button[aria-pressed=true]{background:#0c5652;color:white}button:focus-visible,a:focus-visible{outline:4px solid #a14d21}.frame{margin:1.4vh auto;width:min(100%,110vh);background:#122f34;border-radius:14px;overflow:hidden}svg{display:block;width:100%;height:auto}svg g{display:none}#q{font-weight:650;max-width:60em}html[lang=en] .zh,html[lang=zh-Hant] .en{display:none}footer{margin-top:1.5vh;font-size:.83em}html[lang=en] h1{font-size:clamp(24px,3vw,48px)}@media(max-width:650px){nav{justify-content:flex-start;gap:5px}button,a{padding:7px 10px}svg{height:auto}}
+</style></head><body><main>
+<header><strong>AD290B　 /　<span class="zh">第二款燈具　·　燈柱俯視圖</span><span class="en">Lamp 2　·　Post, top view</span>　 /　E-1</strong> <button id="language">English</button></header>
+<h1><span class="zh">請用手指出來，p 從哪裡量到哪裡？</span><span class="en">Point to both ends of p. Where does it start and finish?</span></h1>
+<nav><button data-mode="0" aria-pressed="true"><span class="zh">原手繪</span><span class="en">Sketch</span></button><button data-mode="1"><span class="zh">看 p 的兩端</span><span class="en">Show p</span></button><button data-mode="2"><span class="zh">改量外徑</span><span class="en">Outside diameter</span></button><button data-mode="3"><span class="zh">看單側壁厚</span><span class="en">Wall thickness</span></button></nav>
+<div class="frame"><svg viewBox="2870 487 750 365" role="img" aria-label="E-1 原白板燈柱俯視圖 / Original board drawing of the post">
+<image href="lamp02-board.jpg" width="3669" height="2752" preserveAspectRatio="none"/>
+<g stroke="#07504f" stroke-width="6" stroke-linecap="round" fill="#fff2ab">
+<path d="M3089 666L3157 725"/><circle cx="3089" cy="666" r="7"/><circle cx="3157" cy="725" r="7"/></g>
+<g stroke="#07504f" stroke-width="6" stroke-linecap="round" fill="#fff2ab">
+<path d="M3019 606L3157 725"/><circle cx="3019" cy="606" r="7"/><circle cx="3089" cy="666" r="5"/><circle cx="3157" cy="725" r="7"/></g>
+<g stroke="#07504f" stroke-width="5" stroke-linecap="round" fill="#fff2ab">
+<path d="M3139 625L3161 607"/><circle cx="3139" cy="625" r="6"/><circle cx="3161" cy="607" r="6"/></g>
+</svg></div><div id="q" aria-live="polite"></div>
+<footer><a href="lamp02-board.jpg" target="_blank" rel="noopener"><span class="zh">整張白板 A–F ↗</span><span class="en">Full whiteboard A–F ↗</span></a><span class="zh">綠線只說明端點。尺寸值要回到實物量測。</span><span class="en">Green lines show endpoints only. Measure the real object for values.</span></footer>
+</main><script>
+let n=0,en=new URLSearchParams(location.search).get('lang')==='en';
+const prompts=[['看紅色 r = p 的箭頭。先找圓心，再決定要指到哪一圈。','Follow the red r = p arrow. Find the center, then choose a rim.'],['p 是外半徑，從圓心量到外圈。紅色引線指向外圈，引線本身的長度沒有尺寸意義。','The outside radius p runs from the center to the outer rim. The red leader identifies the rim. Its own length has no dimensional meaning.'],['外徑跨過圓心，從外圈量到對側外圈。若實物量到外徑 D，則 p = D ÷ 2。','The outside diameter spans both outer edges through the center. If you measured diameter D, then p = D ÷ 2.'],['o 是單側壁厚，從內圈沿半徑量到外圈。若為同心等厚圓管，內半徑 = p − o。','Wall thickness o spans the two rims along a radius. For a uniform concentric tube, the inner radius is p − o.']];
+document.documentElement.lang=en?'en':'zh-Hant';document.getElementById('language').textContent=en?'繁中':'English';
+const buttons=Array.from(document.querySelectorAll('[data-mode]'));function paint(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));document.querySelectorAll('svg g').forEach((g,i)=>g.style.display=i===n-1?'block':'none');document.getElementById('q').textContent=prompts[n][+en]}
+buttons.forEach((b,i)=>b.onclick=()=>{n=i;paint()});document.getElementById('language').onclick=e=>{en=!en;document.documentElement.lang=en?'en':'zh-Hant';e.target.textContent=en?'繁中':'English';paint()};paint()
+</script></body></html>
